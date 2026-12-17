@@ -1,0 +1,218 @@
+/* INSPIRE Cookie Banner. Colours come from --icb-bg and --icb-fg (set in Settings > Cookie banner). Colours left empty are copied from the theme by consent.js. Fonts follow the theme. */
+
+.icb[hidden], .icb-reopen[hidden], .icb__prefs[hidden], .icb__btn[hidden], .icb__link[hidden] { display: none !important; }
+
+.icb {
+  --icb-radius-btn: 0;
+  --icb-radius-panel: 0;
+}
+.icb--btn-rounded { --icb-radius-btn: 6px; --icb-radius-panel: 8px; }
+.icb--btn-pill    { --icb-radius-btn: 999px; --icb-radius-panel: 16px; }
+
+.icb__panel {
+  position: fixed;
+  z-index: 99999;
+  right: clamp(20px, 3.8vw, 56px);
+  bottom: clamp(24px, 4.6vh, 48px);
+  width: min(360px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px 18px 12px;
+  background: var(--icb-bg, #fff);
+  border: 1px solid var(--icb-fg, #111);
+  border-radius: var(--icb-radius-panel);
+  color: var(--icb-fg, #111);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+.icb__panel *, .icb__panel *::before, .icb__panel *::after { box-sizing: border-box; }
+
+.icb__title {
+  margin: 0 0 6px;
+  padding: 0;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.icb__title:focus { outline: none; }
+.icb-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.icb__text { margin: 0 0 12px; color: inherit; font-size: inherit; }
+.icb__text a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+.icb__prefs { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; }
+.icb__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--icb-fg, #111) 18%, transparent);
+}
+.icb__row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--icb-fg, #111) 18%, transparent); }
+.icb__row label { margin: 0; color: inherit; font-weight: 600; cursor: pointer; }
+.icb__row p { grid-column: 1; margin: 0; font-size: 12px; opacity: 0.82; }
+.icb__row input {
+  grid-column: 2; grid-row: 1 / span 2;
+  width: 18px; height: 18px; margin: 2px 0 0;
+  accent-color: var(--icb-fg, #111);
+  cursor: pointer;
+}
+.icb__row input:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.icb__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Buttons: reset theme button styles, then apply ours. */
+.icb__btn, .icb-reopen {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 10px 12px 9px;
+  min-height: 0;
+  width: auto;
+  background: transparent;
+  border: 1px solid var(--icb-fg, #111);
+  border-radius: var(--icb-radius-btn);
+  box-shadow: none;
+  color: var(--icb-fg, #111);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.icb--btn-outline .icb__btn:hover { background: var(--icb-fg, #111); color: var(--icb-bg, #fff); }
+.icb--btn-filled  .icb__btn { background: var(--icb-fg, #111); color: var(--icb-bg, #fff); }
+.icb--btn-filled  .icb__btn:hover { background: transparent; color: var(--icb-fg, #111); }
+.icb__btn--full { grid-column: 1 / -1; }
+
+.icb__link {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 2px 0;
+  min-height: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--icb-fg, #111);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.icb__link:hover { background: none; color: var(--icb-fg, #111); }
+
+.icb__btn:focus-visible, .icb__link:focus-visible, .icb__panel a:focus-visible,
+.icb__row input:focus-visible, .icb-reopen:focus-visible {
+  outline: 2px solid var(--icb-fg, #111);
+  outline-offset: 2px;
+}
+
+/* Floating "Cookie settings" button. */
+.icb-reopen {
+  position: fixed;
+  z-index: 99998;
+  right: 16px;
+  bottom: 16px;
+  padding: 7px 11px 6px;
+  background: var(--icb-bg, #fff);
+  font-size: 10px;
+}
+.icb-reopen.icb--btn-rounded { border-radius: 6px; }
+.icb-reopen.icb--btn-pill { border-radius: 999px; padding-left: 14px; padding-right: 14px; }
+.icb-reopen:hover { background: var(--icb-fg, #111); color: var(--icb-bg, #fff); }
+
+/* Shortcode link: looks like a link, styled by the theme. */
+.icb-settings-link {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- positions ---------- */
+
+.icb--bottom-left .icb__panel { right: auto; left: clamp(20px, 3.8vw, 56px); }
+
+.icb--bottom-bar .icb__panel {
+  left: 0; right: 0; bottom: 0;
+  width: auto;
+  max-height: 80vh;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  padding: 18px clamp(20px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  align-items: center;
+}
+.icb--bottom-bar .icb__title,
+.icb--bottom-bar .icb__text,
+.icb--bottom-bar .icb__prefs { grid-column: 1; }
+.icb--bottom-bar .icb__text { margin-bottom: 0; max-width: 70ch; }
+.icb--bottom-bar .icb__actions { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: auto auto; }
+.icb--bottom-bar .icb__btn { padding-left: 22px; padding-right: 22px; }
+.icb--bottom-bar .icb__link { grid-column: 2; justify-self: end; }
+.icb--bottom-bar .icb__prefs { margin-top: 12px; max-width: 70ch; }
+.icb--bottom-bar .icb__prefs:not([hidden]) ~ .icb__actions { grid-row: 1 / span 3; align-self: end; }
+
+.icb--centre .icb__panel {
+  top: 50%; left: 50%; right: auto; bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 32px));
+  padding: 22px 24px 16px;
+}
+.icb--centre .icb__title { font-size: 22px; }
+.icb__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(0, 0, 0, 0.45);
+}
+html.icb-locked { overflow: hidden; }
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .icb__panel { animation: icb-in .35s ease-out both; }
+  .icb--centre .icb__panel { animation-name: icb-in-centre; }
+  .icb__backdrop { animation: icb-fade .35s ease-out both; }
+  @keyframes icb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes icb-in-centre { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+  @keyframes icb-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .icb--bottom-right .icb__panel,
+  .icb--bottom-left .icb__panel { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px 14px 10px; }
+  .icb--bottom-bar .icb__panel { display: block; padding: 14px 16px 10px; }
+  .icb--bottom-bar .icb__text { margin-bottom: 12px; }
+  .icb--bottom-bar .icb__actions { grid-template-columns: 1fr 1fr; }
+  .icb-reopen { right: 12px; bottom: 12px; }
+}
