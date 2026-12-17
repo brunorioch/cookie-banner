@@ -2,9 +2,10 @@
 /**
  * Plugin Name:       INSPIRE Cookie Banner
  * Description:       Cookie consent banner with Google Consent Mode v2 and Google Tag Manager. Nothing optional loads until a visitor opts in.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
+ * Update URI:        https://github.com/brunorioch/cookie-banner
  * Author:            INSPIRE
  * Author URI:        https://inspiredm.co.uk
  * License:           GPL-2.0-or-later
@@ -13,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ICB_VERSION', '1.1.0' );
+define( 'ICB_VERSION', '1.1.1' );
 define( 'ICB_FILE', __FILE__ );
 define( 'ICB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ICB_URL', plugin_dir_url( __FILE__ ) );
