@@ -140,6 +140,17 @@ class ICB_Settings {
 			return;
 		}
 		wp_enqueue_style( 'wp-color-picker' );
+		wp_add_inline_style(
+			'wp-color-picker',
+			'.icb-help{max-width:680px;margin-top:10px}'
+			. '.icb-help summary{cursor:pointer;color:#2271b1;font-weight:600;display:list-item;width:max-content;padding:2px 0}'
+			. '.icb-help summary:hover{color:#135e96}'
+			. '.icb-help summary:focus-visible{outline:2px solid #2271b1;outline-offset:2px}'
+			. '.icb-help__body{margin-top:8px;padding:4px 16px 8px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #2271b1}'
+			. '.icb-help__body h4{margin:14px 0 4px;font-size:13px}'
+			. '.icb-help__body p{margin:0 0 8px}'
+			. '.icb-help__body ul{list-style:disc;margin:0 0 8px 20px}'
+		);
 		wp_enqueue_script( 'icb-admin', ICB_URL . 'assets/js/admin.js', array( 'wp-color-picker' ), ICB_VERSION, true );
 	}
 
@@ -174,6 +185,7 @@ class ICB_Settings {
 					'advanced' => __( 'Advanced: Tag Manager loads straight away, Google tags send cookieless pings until consent', 'inspire-cookie-banner' ),
 				),
 				'desc'    => __( 'Basic is the safer choice under UK GDPR and PECR. Advanced gives Google modelled data for visitors who decline.', 'inspire-cookie-banner' ),
+				'help'    => 'gtm_mode',
 			) ),
 
 			// Appearance.
@@ -320,6 +332,69 @@ class ICB_Settings {
 		if ( ! empty( $args['desc'] ) ) {
 			echo '<p class="description">' . esc_html( $args['desc'] ) . '</p>';
 		}
+
+		if ( isset( $args['help'] ) && 'gtm_mode' === $args['help'] ) {
+			self::gtm_mode_help();
+		}
+	}
+
+	/**
+	 * Expandable explanation of Basic and Advanced Consent Mode, shown under the Consent Mode field.
+	 */
+	private static function gtm_mode_help() {
+		$sections = array(
+			array(
+				'heading' => __( 'Basic', 'inspire-cookie-banner' ),
+				'paras'   => array(
+					__( 'Tag Manager doesn\'t load until a visitor accepts Analytics or Marketing, so nothing is sent to Google before consent. If someone rejects, or never clicks the banner, Google never hears about the visit.', 'inspire-cookie-banner' ),
+					__( 'The trade-off: visitors who decline are invisible. They don\'t appear in GA4 and Google Ads can\'t count their conversions, so reports only cover people who accepted, which on UK sites is often well under half.', 'inspire-cookie-banner' ),
+				),
+			),
+			array(
+				'heading' => __( 'Advanced', 'inspire-cookie-banner' ),
+				'paras'   => array(
+					__( 'Tag Manager loads on every page view straight away, but tells Google\'s own tags (GA4, Google Ads) that consent is denied. Those tags set no cookies and send cookieless pings instead: the page, the time and browser details, with no ID that links one visit to the next.', 'inspire-cookie-banner' ),
+					__( 'Google uses those pings to estimate the visitors and conversions you would otherwise lose. Modelling only starts once a site has enough traffic, so small sites may see little benefit.', 'inspire-cookie-banner' ),
+				),
+			),
+			array(
+				'heading' => __( 'The catch with Advanced', 'inspire-cookie-banner' ),
+				'list'    => array(
+					__( 'Data reaches Google before anyone has agreed. It\'s cookieless, but it still goes to a third party.', 'inspire-cookie-banner' ),
+					__( 'Non-Google tags such as a Meta pixel or TikTok tag don\'t understand Consent Mode. Once Tag Manager is running they fire unless their trigger checks consent, so every one has to be gated by hand.', 'inspire-cookie-banner' ),
+					__( 'Mistakes are harder to spot. In Basic a badly set-up tag simply never runs before consent; in Advanced nothing stops it.', 'inspire-cookie-banner' ),
+				),
+			),
+			array(
+				'heading' => __( 'Which to choose', 'inspire-cookie-banner' ),
+				'paras'   => array(
+					__( 'Use Basic for most sites. Choose Advanced only where Google Ads spend makes modelled conversions worth having, and only after checking that every non-Google tag in the container waits for consent.', 'inspire-cookie-banner' ),
+					__( 'The Data (Use and Access) Act 2025 lets some analytics cookies run without consent, but the exemption is narrow and doesn\'t clearly cover third-party tools like GA4. Take advice if a client wants to rely on it.', 'inspire-cookie-banner' ),
+				),
+			),
+		);
+		?>
+		<details class="icb-help">
+			<summary><?php esc_html_e( 'How the two modes differ', 'inspire-cookie-banner' ); ?></summary>
+			<div class="icb-help__body">
+				<?php foreach ( $sections as $section ) : ?>
+					<h4><?php echo esc_html( $section['heading'] ); ?></h4>
+					<?php if ( ! empty( $section['paras'] ) ) : ?>
+						<?php foreach ( $section['paras'] as $para ) : ?>
+							<p><?php echo esc_html( $para ); ?></p>
+						<?php endforeach; ?>
+					<?php endif; ?>
+					<?php if ( ! empty( $section['list'] ) ) : ?>
+						<ul>
+							<?php foreach ( $section['list'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</div>
+		</details>
+		<?php
 	}
 
 	/**
