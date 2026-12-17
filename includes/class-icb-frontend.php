@@ -53,6 +53,7 @@ class ICB_Frontend {
 					'maxAgeDays' => (int) $s['cookie_days'],
 					'modal'      => 'centre' === $s['position'],
 					'showReopen' => (bool) $s['show_reopen'],
+					'marketing'  => ! empty( $s['enable_marketing'] ),
 					'themeBg'    => '' === $s['colour_bg'],
 					'themeFg'    => '' === $s['colour_fg'],
 					'preview'    => self::is_preview(),
@@ -90,8 +91,10 @@ class ICB_Frontend {
 		);
 		$cats    = array(
 			'analytics' => array( $s['analytics_label'], $s['analytics_desc'] ),
-			'marketing' => array( $s['marketing_label'], $s['marketing_desc'] ),
 		);
+		if ( ! empty( $s['enable_marketing'] ) ) {
+			$cats['marketing'] = array( $s['marketing_label'], $s['marketing_desc'] );
+		}
 		?>
 		<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" id="icb-root" hidden>
 			<?php if ( 'centre' === $s['position'] ) : ?>

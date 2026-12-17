@@ -2,14 +2,14 @@
 Contributors: inspire
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 
 A cookie consent banner that loads Google Tag Manager with Consent Mode v2. Built from the banner on the YAI holding page.
 
 == What it does ==
 
-* Shows a banner with Accept all, Reject all and Manage choices (Essential, Analytics, Marketing).
+* Shows a banner with Accept all, Reject all and Manage choices (Essential, Analytics, and optionally Marketing).
 * Sets Consent Mode v2 defaults to denied before anything else touches the dataLayer.
 * Basic mode (default): Tag Manager doesn't load at all until a visitor opts in to Analytics or Marketing.
 * Advanced mode: Tag Manager loads straight away and Google tags send cookieless pings until consent is given.
@@ -25,6 +25,7 @@ Settings > Cookie banner:
 * Tag Manager container ID and Consent Mode (Basic or Advanced).
 * Position: bottom right, bottom left, full-width bottom bar, or a centred box over a dimmed page.
 * Button shape (square, rounded, pill) and style (outline or filled).
+* Cookie categories: turn off Marketing for sites with no advertising or remarketing tags.
 * Background colour and text/border/button colour. Leave either empty and the banner uses the theme's page background and text colour. Fonts follow the theme.
 * Privacy link: pick a page, enter a custom URL, or leave both empty to use the page set in Settings > Privacy.
 * Every piece of text on the banner, including the category names and descriptions.
@@ -66,6 +67,14 @@ window.INSPIREConsent.get() returns { analytics: bool, marketing: bool } or null
 window.INSPIREConsent.set({ analytics: true, marketing: false }) records a choice.
 
 == Changelog ==
+
+= 1.2.0 =
+* New setting to turn off the Marketing category for sites with no advertising
+  or remarketing tags. The banner then offers Essential and Analytics only, and
+  Google's advertising consent stays denied.
+* Turning Marketing back on asks visitors who chose while it was off again.
+* Turning it off after visitors accepted marketing removes ad cookies
+  (_gcl, _fbp and similar) on their next visit.
 
 = 1.1.1 =
 * Added an Update URI header so WordPress only ever updates this plugin from GitHub, never from a wordpress.org plugin with the same folder name.

@@ -3,6 +3,9 @@
 
   Settings arrive in window.ICB_CONFIG, printed just before this file.
   - Basic mode: nothing from GTM loads until a visitor opts in to Analytics or Marketing.
+  - The Marketing category can be switched off for sites with no ad tags. Marketing
+    consent is then always denied, and the cookie records "m-" (not offered), so
+    turning Marketing back on asks those visitors again.
   - Advanced mode: GTM loads straight away with everything optional denied.
   - Choices go to GTM as Consent Mode signals and a "consent_update" dataLayer event.
   - Any element with a data-cc-open attribute opens the cookie settings.
@@ -17,7 +20,8 @@
     gtmMode: C.gtmMode === 'advanced' ? 'advanced' : 'basic',
     cookieName: /^[a-z0-9_]+$/.test(C.cookieName || '') ? C.cookieName : 'inspire_consent',
     version: parseInt(C.version, 10) || 1,
-    maxAgeDays: parseInt(C.maxAgeDays, 10) || 180
+    maxAgeDays: parseInt(C.maxAgeDays, 10) || 180,
+    marketing: C.marketing !== false   // offered unless switched off in the settings
   };
 
   /* ---------- consent mode + GTM ---------- */
@@ -52,13 +56,16 @@
   function readChoice() {
     var m = document.cookie.match(new RegExp('(?:^|; )' + SETTINGS.cookieName + '=([^;]*)'));
     if (!m) return null;
-    var p = decodeURIComponent(m[1]).split('.');   // v1.a1.m0.<timestamp>
+    var p = decodeURIComponent(m[1]).split('.');   // v1.a1.m0.<timestamp>, m- = marketing not offered
     if (p.length < 3 || p[0] !== 'v' + SETTINGS.version) return null;
-    return { analytics: p[1] === 'a1', marketing: p[2] === 'm1' };
+    // Marketing has been switched on since this visitor chose: ask again.
+    if (SETTINGS.marketing && p[2] === 'm-') return null;
+    return { analytics: p[1] === 'a1', marketing: SETTINGS.marketing && p[2] === 'm1' };
   }
 
   function saveChoice(c) {
-    var val = 'v' + SETTINGS.version + '.a' + (c.analytics ? 1 : 0) + '.m' + (c.marketing ? 1 : 0) + '.' + Date.now();
+    var mk = SETTINGS.marketing ? (c.marketing ? '1' : '0') : '-';
+    var val = 'v' + SETTINGS.version + '.a' + (c.analytics ? 1 : 0) + '.m' + mk + '.' + Date.now();
     document.cookie = SETTINGS.cookieName + '=' + encodeURIComponent(val) +
       '; Max-Age=' + (SETTINGS.maxAgeDays * 86400) + '; Path=/; SameSite=Lax' +
       (location.protocol === 'https:' ? '; Secure' : '');
@@ -92,7 +99,7 @@
 
   // Returns true if the page is reloading.
   function setChoice(c) {
-    c = { analytics: !!c.analytics, marketing: !!c.marketing };
+    c = { analytics: !!c.analytics, marketing: SETTINGS.marketing && !!c.marketing };
     var prev = readChoice();
     saveChoice(c);
     clearTrackingCookies(c.analytics, c.marketing);
@@ -105,6 +112,8 @@
 
   var stored = readChoice();
   if (stored) applyChoice(stored);
+  // Marketing switched off since an earlier "accept": remove ad cookies already set.
+  if (stored && !SETTINGS.marketing) clearTrackingCookies(stored.analytics, false);
   if (SETTINGS.gtmMode === 'advanced') loadGTM();   // after the default (and any stored update)
 
   window.INSPIREConsent = { get: readChoice, set: setChoice };
@@ -164,7 +173,7 @@
     function show(withPrefs) {
       var current = readChoice();
       boxA.checked = !!(current && current.analytics);
-      boxM.checked = !!(current && current.marketing);
+      if (boxM) boxM.checked = !!(current && current.marketing);
       setPrefsOpen(!!withPrefs);
       root.hidden = false;
       reopen.hidden = true;
@@ -210,7 +219,7 @@
 
     btn('accept').addEventListener('click', function () { choose({ analytics: true, marketing: true }); });
     btn('reject').addEventListener('click', function () { choose({ analytics: false, marketing: false }); });
-    btn('save').addEventListener('click', function () { choose({ analytics: boxA.checked, marketing: boxM.checked }); });
+    btn('save').addEventListener('click', function () { choose({ analytics: boxA.checked, marketing: !!(boxM && boxM.checked) }); });
     btn('manage').addEventListener('click', function () { setPrefsOpen(true); boxA.focus(); });
     reopen.addEventListener('click', function () { openSettings(reopen); });
     document.addEventListener('click', function (e) {

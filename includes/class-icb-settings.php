@@ -53,6 +53,9 @@ class ICB_Settings {
 			'colour_fg'         => '', // Empty: use the theme's text colour.
 			'show_reopen'       => 1,
 
+			// Cookie categories.
+			'enable_marketing'  => 1,
+
 			// Privacy link.
 			'privacy_page'      => 0,
 			'privacy_url'       => '',
@@ -168,6 +171,7 @@ class ICB_Settings {
 		$sections = array(
 			'icb_gtm'        => __( 'Google Tag Manager', 'inspire-cookie-banner' ),
 			'icb_appearance' => __( 'Appearance', 'inspire-cookie-banner' ),
+			'icb_categories' => __( 'Cookie categories', 'inspire-cookie-banner' ),
 			'icb_privacy'    => __( 'Privacy policy link', 'inspire-cookie-banner' ),
 			'icb_text'       => __( 'Banner text', 'inspire-cookie-banner' ),
 			'icb_advanced'   => __( 'Advanced', 'inspire-cookie-banner' ),
@@ -213,6 +217,12 @@ class ICB_Settings {
 			array( 'colour_bg', __( 'Background colour', 'inspire-cookie-banner' ), 'colour', 'icb_appearance', array( 'desc' => __( 'Leave empty to use the theme\'s page background (white if the theme doesn\'t set one).', 'inspire-cookie-banner' ) ) ),
 			array( 'colour_fg', __( 'Text, border and button colour', 'inspire-cookie-banner' ), 'colour', 'icb_appearance', array( 'desc' => __( 'Leave empty to use the theme\'s text colour. If you set either colour, check the pair has at least 4.5:1 contrast.', 'inspire-cookie-banner' ) ) ),
 			array( 'show_reopen', __( 'Floating settings button', 'inspire-cookie-banner' ), 'checkbox', 'icb_appearance', array( 'label' => __( 'Show a small "Cookie settings" button after a visitor has chosen', 'inspire-cookie-banner' ), 'desc' => __( 'If you turn this off, add the [cookie_settings] shortcode or a link with the data-cc-open attribute to the footer so visitors can change their mind.', 'inspire-cookie-banner' ) ) ),
+
+			// Categories.
+			array( 'enable_marketing', __( 'Marketing cookies', 'inspire-cookie-banner' ), 'checkbox', 'icb_categories', array(
+				'label' => __( 'Show a Marketing category on the banner', 'inspire-cookie-banner' ),
+				'desc'  => __( 'Turn this off if the site has no advertising or remarketing tags (Google Ads, Meta, TikTok and similar). Visitors then choose only about Analytics, and Google\'s advertising consent stays denied. If you turn it back on later, visitors who chose while it was off are asked again.', 'inspire-cookie-banner' ),
+			) ),
 
 			// Privacy.
 			array( 'privacy_page', __( 'Privacy page', 'inspire-cookie-banner' ), 'page', 'icb_privacy', array( 'desc' => __( 'If you leave both fields empty, the banner uses the privacy page set in Settings > Privacy.', 'inspire-cookie-banner' ) ) ),
@@ -266,6 +276,9 @@ class ICB_Settings {
 	public static function section_intro( $section ) {
 		if ( 'icb_gtm' === $section['id'] ) {
 			echo '<p>' . esc_html__( 'Consent Mode v2 defaults are set before Tag Manager loads. Choices are sent to the dataLayer as a consent_update event with consent_analytics and consent_marketing values.', 'inspire-cookie-banner' ) . '</p>';
+		}
+		if ( 'icb_categories' === $section['id'] ) {
+			echo '<p>' . esc_html__( 'Essential and Analytics always appear. Essential only stores the visitor\'s cookie choice and can\'t be turned off.', 'inspire-cookie-banner' ) . '</p>';
 		}
 	}
 
@@ -346,7 +359,7 @@ class ICB_Settings {
 			array(
 				'heading' => __( 'Basic', 'inspire-cookie-banner' ),
 				'paras'   => array(
-					__( 'Tag Manager doesn\'t load until a visitor accepts Analytics or Marketing, so nothing is sent to Google before consent. If someone rejects, or never clicks the banner, Google never hears about the visit.', 'inspire-cookie-banner' ),
+					__( 'Tag Manager doesn\'t load until a visitor accepts Analytics (or Marketing, if it\'s shown), so nothing is sent to Google before consent. If someone rejects, or never clicks the banner, Google never hears about the visit.', 'inspire-cookie-banner' ),
 					__( 'The trade-off: visitors who decline are invisible. They don\'t appear in GA4 and Google Ads can\'t count their conversions, so reports only cover people who accepted, which on UK sites is often well under half.', 'inspire-cookie-banner' ),
 				),
 			),
@@ -435,7 +448,8 @@ class ICB_Settings {
 			$out[ $key ] = $val ? $val : '';
 		}
 
-		$out['show_reopen']  = empty( $in['show_reopen'] ) ? 0 : 1;
+		$out['show_reopen']      = empty( $in['show_reopen'] ) ? 0 : 1;
+		$out['enable_marketing'] = empty( $in['enable_marketing'] ) ? 0 : 1;
 		$out['privacy_page'] = isset( $in['privacy_page'] ) ? absint( $in['privacy_page'] ) : 0;
 		$out['privacy_url']  = isset( $in['privacy_url'] ) ? esc_url_raw( $in['privacy_url'], array( 'http', 'https' ) ) : '';
 
