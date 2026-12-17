@@ -52,10 +52,11 @@ Sites check github.com/brunorioch/cookie-banner for new releases and show the no
 
 To release a new version:
 
-1. Bump the Version header and ICB_VERSION in inspire-cookie-banner.php, and add a changelog entry.
+1. Bump the Version header and ICB_VERSION in inspire-cookie-banner.php, the readme's Stable tag, and add a changelog entry.
 2. Commit and push to main.
-3. Build the zip with: git archive --format=zip --prefix=inspire-cookie-banner/ -o inspire-cookie-banner.zip HEAD
-4. Publish a GitHub release tagged with the version (e.g. v1.1.1) and attach inspire-cookie-banner.zip.
+3. Run ./release.sh from the repo folder. It checks the version numbers and git state, builds the zip, and publishes the GitHub release with the zip attached. ./release.sh --dry-run does everything except publish.
+
+The script needs the GitHub CLI, signed in once: brew install gh && gh auth login
 
 Sites check roughly every 12 hours. "Check for updates" on the Plugins screen forces a check.
 
