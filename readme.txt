@@ -2,7 +2,7 @@
 Contributors: inspire
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 
 A cookie consent banner that loads Google Tag Manager with Consent Mode v2. Built from the banner on the YAI holding page.
@@ -52,6 +52,11 @@ window.INSPIREConsent.get() returns { analytics: bool, marketing: bool } or null
 window.INSPIREConsent.set({ analytics: true, marketing: false }) records a choice.
 
 == Changelog ==
+
+= 1.0.1 =
+* Security: only administrators who can add unfiltered HTML can change the Tag Manager container (matters on multisite and on sites with DISALLOW_UNFILTERED_HTML).
+* The preview link now sends no-cache headers so a page cache can't store it.
+* Uninstall removes settings from every site on a multisite network.
 
 = 1.0.0 =
 * First release.

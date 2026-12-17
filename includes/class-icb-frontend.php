@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class ICB_Frontend {
 
 	public static function init() {
+		add_action( 'send_headers', array( __CLASS__, 'preview_no_cache' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ), 1 );
 		// Print the consent script as early in <head> as possible, before anything else uses the dataLayer.
 		add_action( 'wp_head', array( __CLASS__, 'print_head_script' ), 1 );
@@ -26,6 +27,15 @@ class ICB_Frontend {
 	 */
 	private static function is_preview() {
 		return isset( $_GET['icb_preview'] ) && current_user_can( 'manage_options' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preview flag, gated by capability.
+	}
+
+	/**
+	 * Stop a page cache storing the preview, so visitors never get the banner forced open.
+	 */
+	public static function preview_no_cache() {
+		if ( self::is_preview() ) {
+			nocache_headers();
+		}
 	}
 
 	public static function register_assets() {

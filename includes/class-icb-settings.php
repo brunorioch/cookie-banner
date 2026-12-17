@@ -104,6 +104,15 @@ class ICB_Settings {
 	}
 
 	/**
+	 * A Tag Manager container can run any script on the site, so changing it needs the same trust
+	 * as adding raw HTML. Site admins on multisite, and every user on a site with
+	 * DISALLOW_UNFILTERED_HTML, can't. WP-CLI is allowed because it already has server access.
+	 */
+	public static function can_set_gtm() {
+		return current_user_can( 'unfiltered_html' ) || ( defined( 'WP_CLI' ) && WP_CLI );
+	}
+
+	/**
 	 * The privacy link: the chosen page, else the custom URL, else the site's WordPress privacy page.
 	 */
 	public static function privacy_url( $s ) {
@@ -300,8 +309,12 @@ class ICB_Settings {
 				break;
 
 			default:
-				$ph = isset( $args['placeholder'] ) ? $args['placeholder'] : '';
-				echo '<input type="text" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" placeholder="' . esc_attr( $ph ) . '">';
+				$ph       = isset( $args['placeholder'] ) ? $args['placeholder'] : '';
+				$readonly = ( 'gtm_id' === $key && ! self::can_set_gtm() ) ? ' readonly' : '';
+				echo '<input type="text" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" placeholder="' . esc_attr( $ph ) . '"' . $readonly . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $readonly is a fixed string.
+				if ( $readonly ) {
+					echo '<p class="description">' . esc_html__( 'Only an administrator who can add scripts to this site can change this.', 'inspire-cookie-banner' ) . '</p>';
+				}
 		}
 
 		if ( ! empty( $args['desc'] ) ) {
@@ -318,10 +331,15 @@ class ICB_Settings {
 		$in  = is_array( $input ) ? $input : array();
 		$out = array();
 
-		$gtm = isset( $in['gtm_id'] ) ? strtoupper( trim( sanitize_text_field( $in['gtm_id'] ) ) ) : '';
+		$current_gtm = self::get()['gtm_id'];
+		$gtm         = isset( $in['gtm_id'] ) ? strtoupper( trim( sanitize_text_field( $in['gtm_id'] ) ) ) : $current_gtm;
 		if ( '' !== $gtm && ! preg_match( '/^GTM-[A-Z0-9]{4,12}$/', $gtm ) ) {
 			add_settings_error( ICB_OPTION, 'icb_gtm', __( 'That doesn\'t look like a Tag Manager container ID (GTM-XXXXXXX), so it wasn\'t saved.', 'inspire-cookie-banner' ) );
-			$gtm = self::get()['gtm_id'];
+			$gtm = $current_gtm;
+		}
+		if ( $gtm !== $current_gtm && ! self::can_set_gtm() ) {
+			add_settings_error( ICB_OPTION, 'icb_gtm_cap', __( 'Only an administrator who can add scripts to this site can change the Tag Manager container, so it wasn\'t changed.', 'inspire-cookie-banner' ) );
+			$gtm = $current_gtm;
 		}
 		$out['gtm_id'] = $gtm;
 
