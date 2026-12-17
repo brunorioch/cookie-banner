@@ -26,6 +26,7 @@ Settings > Cookie banner:
 * Position: bottom right, bottom left, full-width bottom bar, or a centred box over a dimmed page.
 * Button shape (square, rounded, pill) and style (outline or filled).
 * Cookie categories: turn off Marketing for sites with no advertising or remarketing tags.
+* Floating "Cookie settings" button: bottom right or bottom left, or turned off.
 * Background colour and text/border/button colour. Leave either empty and the banner uses the theme's page background and text colour. Fonts follow the theme.
 * Privacy link: pick a page, enter a custom URL, or leave both empty to use the page set in Settings > Privacy.
 * Every piece of text on the banner, including the category names and descriptions.
@@ -75,6 +76,8 @@ window.INSPIREConsent.set({ analytics: true, marketing: false }) records a choic
 * Turning Marketing back on asks visitors who chose while it was off again.
 * Turning it off after visitors accepted marketing removes ad cookies
   (_gcl, _fbp and similar) on their next visit.
+* New setting to place the floating "Cookie settings" button bottom left
+  instead of bottom right.
 
 = 1.1.1 =
 * Added an Update URI header so WordPress only ever updates this plugin from GitHub, never from a wordpress.org plugin with the same folder name.

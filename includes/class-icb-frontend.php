@@ -131,7 +131,7 @@ class ICB_Frontend {
 				<button type="button" class="icb__link" data-icb="manage" aria-expanded="false" aria-controls="icb-prefs"><?php echo esc_html( $s['manage_label'] ); ?></button>
 			</section>
 		</div>
-		<button type="button" class="icb-reopen icb--btn-<?php echo esc_attr( $s['button_shape'] ); ?>" id="icb-reopen" hidden><?php echo esc_html( $s['reopen_label'] ); ?></button>
+		<button type="button" class="icb-reopen icb-reopen--<?php echo esc_attr( 'left' === $s['reopen_position'] ? 'left' : 'right' ); ?> icb--btn-<?php echo esc_attr( $s['button_shape'] ); ?>" id="icb-reopen" hidden><?php echo esc_html( $s['reopen_label'] ); ?></button>
 		<?php
 	}
 

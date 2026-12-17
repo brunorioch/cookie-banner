@@ -140,6 +140,7 @@
 .icb-reopen.icb--btn-rounded { border-radius: 6px; }
 .icb-reopen.icb--btn-pill { border-radius: 999px; padding-left: 14px; padding-right: 14px; }
 .icb-reopen:hover { background: var(--icb-fg, #111); color: var(--icb-bg, #fff); }
+.icb-reopen--left { right: auto; left: 16px; }
 
 /* Shortcode link: looks like a link, styled by the theme. */
 .icb-settings-link {
@@ -215,4 +216,5 @@ html.icb-locked { overflow: hidden; }
   .icb--bottom-bar .icb__text { margin-bottom: 12px; }
   .icb--bottom-bar .icb__actions { grid-template-columns: 1fr 1fr; }
   .icb-reopen { right: 12px; bottom: 12px; }
+  .icb-reopen--left { right: auto; left: 12px; }
 }

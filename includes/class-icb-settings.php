@@ -16,7 +16,8 @@ class ICB_Settings {
 	const POSITIONS = array( 'bottom-right', 'bottom-left', 'bottom-bar', 'centre' );
 	const SHAPES    = array( 'square', 'rounded', 'pill' );
 	const STYLES    = array( 'outline', 'filled' );
-	const GTM_MODES = array( 'basic', 'advanced' );
+	const GTM_MODES        = array( 'basic', 'advanced' );
+	const REOPEN_POSITIONS = array( 'right', 'left' );
 
 	/** HTML allowed in the banner message. */
 	const MESSAGE_TAGS = array(
@@ -52,6 +53,7 @@ class ICB_Settings {
 			'colour_bg'         => '', // Empty: use the theme's page background.
 			'colour_fg'         => '', // Empty: use the theme's text colour.
 			'show_reopen'       => 1,
+			'reopen_position'   => 'right',
 
 			// Cookie categories.
 			'enable_marketing'  => 1,
@@ -217,6 +219,13 @@ class ICB_Settings {
 			array( 'colour_bg', __( 'Background colour', 'inspire-cookie-banner' ), 'colour', 'icb_appearance', array( 'desc' => __( 'Leave empty to use the theme\'s page background (white if the theme doesn\'t set one).', 'inspire-cookie-banner' ) ) ),
 			array( 'colour_fg', __( 'Text, border and button colour', 'inspire-cookie-banner' ), 'colour', 'icb_appearance', array( 'desc' => __( 'Leave empty to use the theme\'s text colour. If you set either colour, check the pair has at least 4.5:1 contrast.', 'inspire-cookie-banner' ) ) ),
 			array( 'show_reopen', __( 'Floating settings button', 'inspire-cookie-banner' ), 'checkbox', 'icb_appearance', array( 'label' => __( 'Show a small "Cookie settings" button after a visitor has chosen', 'inspire-cookie-banner' ), 'desc' => __( 'If you turn this off, add the [cookie_settings] shortcode or a link with the data-cc-open attribute to the footer so visitors can change their mind.', 'inspire-cookie-banner' ) ) ),
+			array( 'reopen_position', __( 'Settings button position', 'inspire-cookie-banner' ), 'select', 'icb_appearance', array(
+				'options' => array(
+					'right' => __( 'Bottom right', 'inspire-cookie-banner' ),
+					'left'  => __( 'Bottom left', 'inspire-cookie-banner' ),
+				),
+				'desc'    => __( 'Move it to the other side if it covers a chat widget, back-to-top button or booking button.', 'inspire-cookie-banner' ),
+			) ),
 
 			// Categories.
 			array( 'enable_marketing', __( 'Marketing cookies', 'inspire-cookie-banner' ), 'checkbox', 'icb_categories', array(
@@ -432,10 +441,11 @@ class ICB_Settings {
 		$out['gtm_id'] = $gtm;
 
 		$selects = array(
-			'gtm_mode'     => self::GTM_MODES,
-			'position'     => self::POSITIONS,
-			'button_shape' => self::SHAPES,
-			'button_style' => self::STYLES,
+			'gtm_mode'        => self::GTM_MODES,
+			'position'        => self::POSITIONS,
+			'button_shape'    => self::SHAPES,
+			'button_style'    => self::STYLES,
+			'reopen_position' => self::REOPEN_POSITIONS,
 		);
 		foreach ( $selects as $key => $allowed ) {
 			$val         = isset( $in[ $key ] ) ? sanitize_key( $in[ $key ] ) : '';
