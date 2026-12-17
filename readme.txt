@@ -2,7 +2,7 @@
 Contributors: inspire
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 
 A cookie consent banner that loads Google Tag Manager with Consent Mode v2. Built from the banner on the YAI holding page.
@@ -46,12 +46,28 @@ A small "Cookie settings" button appears in the corner after a visitor chooses. 
 3. In GTM, turn on Consent Overview (Admin > Container settings) and set GA4 and Google Ads tags to use the built-in consent checks.
 4. For non-Google tags (Meta, TikTok, LinkedIn), fire them on the consent_update custom event with a condition such as consent_marketing equals true.
 
+== Updates ==
+
+Sites check github.com/brunorioch/cookie-banner for new releases and show the normal "Update available" notice, so updates can be applied from Dashboard > Updates or InfiniteWP.
+
+To release a new version:
+
+1. Bump the Version header and ICB_VERSION in inspire-cookie-banner.php, and add a changelog entry.
+2. Commit and push to main.
+3. Build the zip with: git archive --format=zip --prefix=inspire-cookie-banner/ -o inspire-cookie-banner.zip HEAD
+4. Publish a GitHub release tagged with the version (e.g. v1.1.1) and attach inspire-cookie-banner.zip.
+
+Sites check roughly every 12 hours. "Check for updates" on the Plugins screen forces a check.
+
 == For developers ==
 
 window.INSPIREConsent.get() returns { analytics: bool, marketing: bool } or null if the visitor hasn't chosen.
 window.INSPIREConsent.set({ analytics: true, marketing: false }) records a choice.
 
 == Changelog ==
+
+= 1.1.0 =
+* Updates itself from GitHub releases (Plugin Update Checker 6.0).
 
 = 1.0.2 =
 * Settings: added a "How the two modes differ" explanation under Consent Mode.
